@@ -20,7 +20,7 @@ src/            the game and the take-home page, as plain HTML, CSS and JavaScri
   js/game.js      flow, scoring, record, offline queue
   js/mfcard.js    the trading card, drawn on canvas (shared with the take-home page)
   js/storybook.js the two-step reveal
-  css/, assets/, cards/, tl/, icons/, sw.js, manifest.webmanifest
+  css/, assets/, cards/, icons/, sw.js, manifest.webmanifest
   r/              the take-home page
 server/         the collector (collect.php), the database table, migrations
 data/           archetype names and readings as generated from the metaframe catalogue
@@ -40,7 +40,7 @@ npm install && npx playwright install
 npm test                        # build plus the whole browser suite
 ```
 
-The build turns `src/` into `dist/`. The game becomes a single `index.html` with every image, font and stylesheet inlined, because a festival iPad has to run it offline all day; the chamber videos and card portraits stay separate files that load in the background. The build needs nothing beyond Python, and it is reproducible: the same source gives the same bytes. Configuration comes from environment variables (`LUNA_ENDPOINT`, `LUNA_RESULT_URL`, `LUNA_OPERATOR_PIN`, `LUNA_DEMO`), described at the top of `tools/build.py`. Without them, nothing is ever sent anywhere.
+The build turns `src/` into `dist/`. The game becomes a single `index.html` with every image, font and stylesheet inlined, because a festival iPad has to run it offline all day; the card portraits stay separate files that load in the background. The build needs nothing beyond Python, and it is reproducible: the same source gives the same bytes. Configuration comes from environment variables (`LUNA_ENDPOINT`, `LUNA_RESULT_URL`, `LUNA_OPERATOR_PIN`, `LUNA_DEMO`), described at the top of `tools/build.py`. Without them, nothing is ever sent anywhere.
 
 ## Tests
 

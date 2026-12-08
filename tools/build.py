@@ -6,7 +6,7 @@
 
 What it does
   * index.html: inlines every stylesheet, script, image, font and video, so the game is one file that
-    works offline on a festival iPad. The chamber videos (tl/) and card portraits (cards/) stay
+    works offline on a festival iPad. The card portraits (cards/) stay
     separate files that are fetched after load.
   * r/index.html (the take-home page): inlines its stylesheet and scripts; its images stay files.
   * Copies the service worker, manifest, icons and favicon.
@@ -180,7 +180,7 @@ def main():
     assert "—" not in takehome, "an em dash slipped into the take-home page"
     with open(os.path.join(OUT, "r", "index.html"), "w", encoding="utf-8") as f:
         f.write(takehome)
-    for d in ("tl", "cards", "icons"):
+    for d in ("cards", "icons"):
         shutil.copytree(os.path.join(SRC, d), os.path.join(OUT, d))
     for f in ("sw.js", "manifest.webmanifest", "favicon.ico"):
         shutil.copy(os.path.join(SRC, f), OUT)

@@ -27,7 +27,7 @@ Luna has to work in two very different places: on a festival iPad that may be of
 2. Checks the archetype names and readings in the game against `data/`, which is generated from the metaframe catalogue, and stops on a mismatch.
 3. Fills in `js/config.js` from the environment and opens the Content-Security-Policy for the collector's address only.
 4. Replaces every `assets/...` reference with the file as a data URI, and injects the maps for the images chosen at run time (chambers, scenes, heads).
-5. Copies the service worker, manifest, icons, the chamber videos (`tl/`) and the card portraits (`cards/`).
+5. Copies the service worker, manifest, icons and the card portraits (`cards/`).
 
 Images in `src/assets/` are stored already encoded for delivery, so the build only base64-encodes them and the output is identical on every machine. When the art changes, `tools/art/make_art.py` regenerates them from the masters (see that file).
 

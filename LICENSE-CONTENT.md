@@ -6,7 +6,7 @@ The content of Luna is licensed under the **Creative Commons Attribution-NonComm
 
 - the instrument: the trials, options, framings and profile questions (`src/js/items.js`);
 - the sixteen poles, the 224 archetype names, the readings and every other result text (`src/js/content.js`, `data/`, the texts in `src/index.html` and `src/r/`);
-- the illustrations, backgrounds, portraits, videos and icons (`src/assets/`, `src/cards/`, `src/tl/`, `src/icons/`, `src/r/heads/`, the art masters attached to the releases).
+- the illustrations, backgrounds, portraits, videos and icons (`src/assets/`, `src/cards/`, `src/icons/`, `src/r/heads/`, the art masters attached to the releases).
 
 You may share and adapt the content for non-commercial purposes, including research and teaching, if you give credit, link to the licence and say what you changed. Suggested credit: *Luna: The Mage Tower of Choice, by Tobias M. Scholz (University of Agder and metagame), CC BY-NC 4.0, https://github.com/t0bs3n/luna*. For commercial use, please ask.
 

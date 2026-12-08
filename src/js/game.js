@@ -7,7 +7,7 @@ let profile={age:null,play:[],pref:[]}, consent={agreed:false,version:"v2",ts:nu
 const SCREEN_BG={attract:"scene_hub",prologue:"scene_approach",consent:"scene_consent",bio:"scene_ledger",reveal:"scene_reveal"};
 function show(id){document.querySelectorAll(".screen").forEach(s=>s.classList.remove("on"));document.getElementById(id).classList.add("on");
   [...document.body.classList].filter(c=>c.indexOf("scr-")===0).forEach(c=>document.body.classList.remove(c));document.body.classList.add("scr-"+id);
-  document.getElementById("progress").style.display=(id==="trial")?"block":"none";if(id!=="trial")stopPaint();_rstReset();
+  document.getElementById("progress").style.display=(id==="trial")?"block":"none";_rstReset();
   document.getElementById("rst").style.display=(id==="attract"||id==="reveal")?"none":"block";
   document.getElementById("brand").style.display=(id==="reveal")?"none":"flex";
   const bg=SCREEN_BG[id];if(bg){document.getElementById("stage").style.backgroundImage=`url(assets/${bg}.jpg)`;}
@@ -46,14 +46,12 @@ function trial(){
   document.getElementById("teb").textContent=step<DIMS.length?`Floor ${step+1} of ${DIMS.length}`:"The summit";
   document.getElementById("tttl").textContent=D.room;
   document.getElementById("progress").style.width=(100*step/ALL.length)+"%";
-  playPaint(D.img);
   document.getElementById("falcon").style.opacity=1;
   const fr=document.getElementById("framing");fr.style.display="block";fr.className="panel fade";
   fr.innerHTML=`<div class="who">${D.who}</div><div class="say">${D.framing}</div><button class="btn go" onclick="approach()">${D.mix?"Step to the nexus ▸":"Step to the shard ▸"}</button>`;
   const c=document.getElementById("card");c.style.display="none";c.innerHTML="";cueFor(fr);
 }
 function approach(){
-  stopPaint();
   const D=ALL[step];window._t0=Date.now();document.getElementById("framing").style.display="none";
   const c=document.getElementById("card");
   let h=`<div class="room">${D.room}</div><div class="q">${D.q}</div>`;
@@ -290,17 +288,15 @@ let _rstT=null;
 function _rstReset(){const b=document.getElementById("rst");if(!b)return;clearTimeout(_rstT);b.classList.remove("confirm");b.textContent="↺";}
 function rstTap(){const b=document.getElementById("rst");if(b.classList.contains("confirm")){_rstReset();toAttract();return;}
   b.classList.add("confirm");b.textContent="↺ Tap again to restart";clearTimeout(_rstT);_rstT=setTimeout(_rstReset,3500);}
-// painted backgrounds. The title screen plays an inlined timelapse (INTRO_SRC); each chamber plays its own
-// short timelapse from tl/<chamber>.mp4 when it has been fetched (in the background after load, cached by the
-// service worker). Every video ends on the exact painting that is already set as the stage background, so
-// stopping or hiding it changes nothing on screen. Nothing plays with reduced motion, and the chamber
-// timelapse is always stopped before the answer options appear.
+// the title scene paints itself in: a short inlined timelapse (INTRO_SRC) that ends on the exact painting
+// already set as the background, so stopping or hiding it changes nothing on screen. A tap skips it;
+// nothing plays with reduced motion. The chambers show their paintings still, so nothing moves behind the text.
 const INTRO_SRC="assets/intro_scene_hub.mp4";
-const PAINT_RATE=2.5;   // playback speed of the paint-ins: intro 8.5 s and chambers 6 s play in about 3.4 s and 2.4 s
-function _rate(v){try{v.defaultPlaybackRate=PAINT_RATE;v.playbackRate=PAINT_RATE;}catch(e){}}
-// WebKit does not always fire "ended" for these videos, so the end is also taken from the playback position
+const INTRO_RATE=4.25;   // the 8.5 s timelapse plays in about 2 s
+function _rate(v){try{v.defaultPlaybackRate=INTRO_RATE;v.playbackRate=INTRO_RATE;}catch(e){}}
+// WebKit does not always fire "ended" for this video, so the end is also taken from the playback position
 function _onEnd(v,fn){v.onended=fn;v.ontimeupdate=()=>{if(v.duration&&v.currentTime>=v.duration-0.1)fn();};}
-const _tl={};let _introURL=null;
+let _introURL=null;
 function _blobURL(src){if(src.indexOf("data:")!==0)return src;const b=atob(src.split(",")[1]),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return URL.createObjectURL(new Blob([u],{type:"video/mp4"}));}
 function endIntro(){clearTimeout(window._introT);document.body.classList.remove("intro");const v=document.getElementById("intro");v.ontimeupdate=null;try{v.pause();}catch(e){}v.style.display="none";}
 function playIntro(){try{if(_reduced())return;const v=document.getElementById("intro");if(!_introURL)_introURL=_blobURL(INTRO_SRC);
@@ -308,11 +304,6 @@ function playIntro(){try{if(_reduced())return;const v=document.getElementById("i
   const cc=[document.querySelector("#attract .center"),document.getElementById("brand"),document.getElementById("vignette")];
   cc.forEach(x=>x&&(x.style.transition="none"));document.body.classList.add("intro");void document.body.offsetWidth;cc.forEach(x=>x&&(x.style.transition=""));
   v.style.display="block";v.currentTime=0;_rate(v);_onEnd(v,endIntro);const p=v.play();if(p&&p.catch)p.catch(endIntro);
-  clearTimeout(window._introT);window._introT=setTimeout(endIntro,5000);}catch(e){endIntro();}}
+  clearTimeout(window._introT);window._introT=setTimeout(endIntro,3500);}catch(e){endIntro();}}
 document.addEventListener("click",e=>{if(document.body.classList.contains("intro")&&e.target.closest&&e.target.closest("#attract")){e.stopPropagation();e.preventDefault();endIntro();}},true);
-function stopPaint(){const v=document.getElementById("paint");if(!v)return;v.ontimeupdate=null;try{v.pause();}catch(e){}v.style.display="none";}
-function playPaint(img){stopPaint();if(_reduced()||!_tl[img])return;const v=document.getElementById("paint");
-  v.src=_tl[img];v.currentTime=0;_rate(v);v.style.display="block";_onEnd(v,stopPaint);const p=v.play();if(p&&p.catch)p.catch(stopPaint);}
-async function prefetchPaint(){if(_reduced()||!window.fetch||_saveData())return;
-  for(const D of ALL){if(_tl[D.img])continue;try{const r=await fetch("tl/"+D.img+".mp4");if(!r.ok)continue;_tl[D.img]=URL.createObjectURL(await r.blob());}catch(e){}}}
 const _toAttract0=toAttract;toAttract=function(){_toAttract0();playIntro();};

@@ -43,7 +43,6 @@ flushQueue();
 document.getElementById("stage").style.backgroundImage=`url(${SCENES.scene_hub})`;
 document.getElementById("falcon").src=document.querySelector("#attract .fal").src;
 document.body.classList.add("scr-attract");playIntro();
-window.addEventListener("load",()=>setTimeout(prefetchPaint,2500));
 // ---- keyboard controls (for desktop / public web): number keys pick an option, Enter/Space advances ----
 document.addEventListener("keydown",e=>{
   if(e.metaKey||e.ctrlKey||e.altKey||e.repeat)return;

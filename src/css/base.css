@@ -191,7 +191,7 @@
   .dimlbl{cursor:help}
 
   /* painted backgrounds: title-screen intro and chamber timelapses (display only) */
-  #intro,#paint{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;display:none;background:#f3eee6;pointer-events:none}
+  #intro{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;display:none;background:#f3eee6;pointer-events:none}
   #attract .center{transition:opacity 1.2s ease}body.intro #attract .center{opacity:0}
   #brand,#vignette{transition:opacity 1.2s ease}body.intro #brand,body.intro #vignette{opacity:0}
   @media (max-aspect-ratio:1/1){#intro{object-position:80% 50%}body.scr-attract #stage{background-position:80% 50%}}
