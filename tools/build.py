@@ -126,7 +126,8 @@ def configure(t):
     if os.environ.get("LUNA_DEMO") == "1":
         if endpoint:
             sys.exit("LUNA_DEMO needs the collector off: a demo must not send anything")
-        t = t.replace("<body>", DEMO_BANNER, 1)
+        t, n = re.subn(r"<body[^>]*>", lambda m: m.group(0) + DEMO_BANNER[len("<body>"):], t, count=1)
+        assert n == 1
     return t
 
 

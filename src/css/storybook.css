@@ -125,6 +125,6 @@
     #hero .herobtns{flex-direction:column;align-items:stretch}
   }
   @media (min-aspect-ratio:1/1) and (max-height:520px){.tcard{--cw:calc((100vh - 24px) * .714)}#hero{padding:10px 60px}#hero .heroeb{display:none}}
-  @media (prefers-reduced-motion:reduce){.tflip{transition:none}.tface{transition:none}.tcard.deal{animation:none}#reveal .center{transition:none}}
+  @media (prefers-reduced-motion:reduce){.tflip{transition:none}.tface{transition:none}.tcard.deal{animation:none}#reveal .center{transition:none}#attract .center,#brand,#vignette{transition:none}}
   /* zoom stays allowed for people who need it (WCAG 1.4.4); a quick double tap on a control should not zoom */
   button,.btn,.opt,.chip,.tcard,a{touch-action:manipulation}

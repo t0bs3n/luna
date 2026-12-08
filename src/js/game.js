@@ -299,7 +299,7 @@ function _onEnd(v,fn){v.onended=fn;v.ontimeupdate=()=>{if(v.duration&&v.currentT
 let _introURL=null;
 function _blobURL(src){if(src.indexOf("data:")!==0)return src;const b=atob(src.split(",")[1]),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return URL.createObjectURL(new Blob([u],{type:"video/mp4"}));}
 function endIntro(){clearTimeout(window._introT);document.body.classList.remove("intro");const v=document.getElementById("intro");v.ontimeupdate=null;try{v.pause();}catch(e){}v.style.display="none";}
-function playIntro(){try{if(_reduced())return;const v=document.getElementById("intro");if(!_introURL)_introURL=_blobURL(INTRO_SRC);
+function playIntro(){try{if(_reduced()){endIntro();return;}const v=document.getElementById("intro");if(!_introURL)_introURL=_blobURL(INTRO_SRC);
   if(v.src!==_introURL)v.src=_introURL;
   const cc=[document.querySelector("#attract .center"),document.getElementById("brand"),document.getElementById("vignette")];
   cc.forEach(x=>x&&(x.style.transition="none"));document.body.classList.add("intro");void document.body.offsetWidth;cc.forEach(x=>x&&(x.style.transition=""));
