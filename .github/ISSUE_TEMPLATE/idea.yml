@@ -1,0 +1,9 @@
+name: An idea
+description: A suggestion for the game, the card or the research setup
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: "The idea, and who it would help"
+    validations:
+      required: true

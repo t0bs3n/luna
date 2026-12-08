@@ -1,0 +1,30 @@
+cff-version: 1.2.0
+message: "If you use Luna in research or teaching, please cite it as below."
+title: "Luna: The Mage Tower of Choice"
+abstract: "A short storified self-assessment game based on the metaframe framework: ten chambers, sixteen Styles, 224 archetypes and a trading card to keep, with an anonymous collector for research use."
+type: software
+authors:
+  - family-names: Scholz
+    given-names: Tobias M.
+    affiliation: "Department of Information and Communication Technology, University of Agder, Grimstad, Norway"
+version: luna-1.12
+date-released: 2026-12-15
+repository-code: "https://github.com/t0bs3n/luna"
+url: "https://t0bs3n.github.io/luna/"
+license: MIT
+keywords: [metaframe, self-assessment, serious game, team composition, esports, future competencies]
+references:
+  - type: report
+    title: "The metaframe framework"
+    authors:
+      - family-names: Lenke
+        given-names: Friederike
+      - family-names: Ruhland
+        given-names: Matthias
+      - family-names: Scholz
+        given-names: Tobias M.
+    year: 2023
+    number: "Working Paper No. 001, Version 1.1"
+    institution:
+      name: metagame
+    url: "https://themetagame.ai/assets/metaframe_working_paper_001.pdf"

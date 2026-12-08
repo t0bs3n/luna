@@ -1,0 +1,13 @@
+# build output and test results
+dist/
+dist*/
+node_modules/
+test-results/
+playwright-report/
+# never commit a filled-in collector configuration
+collect.config.php
+*.local
+.env
+# system
+.DS_Store
+__pycache__/

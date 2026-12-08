@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<title>The Mage Tower of Choice · metaframe</title>
+<meta name="theme-color" content="#3b2f22"/>
+<meta name="mobile-web-app-capable" content="yes"/>
+<meta name="apple-mobile-web-app-capable" content="yes"/>
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
+<meta name="apple-mobile-web-app-title" content="Mage Tower"/>
+<link rel="manifest" href="manifest.webmanifest"/>
+<link rel="apple-touch-icon" href="icons/icon-180.png"/>
+<link rel="icon" href="favicon.ico" sizes="any"/>
+<link rel="stylesheet" href="css/base.css"/><link rel="stylesheet" href="css/storybook.css"/>
+</head>
+<body>
+<div id="stage"></div><video id="intro" muted playsinline preload="auto"></video><video id="paint" muted playsinline preload="auto"></video>
+<div id="vignette"></div>
+<div id="brand" onclick="brandTap()" title="metaframe · UiA"><span><img class="uia" src="assets/ui/logo_uia.png" alt="University of Agder"/></span><span><img class="mg" src="assets/ui/logo_meta.png" alt="metagame"/></span></div>
+<button id="rst" onclick="rstTap()" title="Restart" aria-label="Restart">↺</button><div id="progress"></div>
+
+<section id="attract" class="screen on"><div class="center"><div class="cover">
+  <img class="fal" src="assets/falcon_master.png" alt="falcon"/>
+  <div class="eyebrow">metaframe</div>
+  <h1 class="title">The Mage Tower of Choice</h1>
+  <div class="subtitle">Personal Mastery × Team Synergy</div>
+  <div class="divider"></div>
+  <div class="story">Discover your metaframe, the bridge between how you play and how you work. Eight trials, then the summit. A few minutes, and a reading of who you are.</div>
+  <div class="tap"><span class="btn big pulse">Tap anywhere to begin ▸</span></div>
+  <div class="cav">metaframe · every result is positive, there are no wrong answers</div>
+  <div class="cav ainote">Illustrations made with AI image tools and reviewed by the metaframe team.</div>
+</div></div></section>
+
+<section id="prologue" class="screen"><div class="center"><div class="cover">
+  <div class="eyebrow">prologue</div>
+  <h1 class="title">The Mage Tower of Choice</h1>
+  <div class="divider"></div>
+  <div class="story">They say the Crystalline Tower does not test what you know, but <i>who you are</i>.<br><br>You are a young falcon-knight. Climb its eight floors, face each trial as yourself, and meet the Tower at the summit, where it will name you and tell you where your strengths might take you.</div>
+  <button class="btn big" onclick="show('consent')">Enter ▸</button>
+</div></div></section>
+
+<section id="consent" class="screen"><div class="center"><div class="card2 panel">
+  <h2>Before the Doors Open</h2>
+  <p class="lead">The Tower keeps a record of every climb, so that those who study such things may learn from it. Before you enter, know this:</p>
+  <ul class="oath">
+    <li>Your choices and a few details about you are recorded completely anonymously, with no name, no email, nothing that could identify you.</li>
+    <li>This is a reflective journey for research, not a test you can pass or fail, and never a judgment of you.</li>
+    <li>Your record helps validate the metaframe, and is kept securely.</li>
+    <li>You may stop and turn back at any time, and the questions on the next screen are optional.</li>
+  </ul>
+  <div class="agree" onclick="toggleAgree()"><span class="chk" id="chk"></span><span>I am 13 or older, and I agree to take part.</span></div>
+  <div class="row2"><button class="btn ghost" onclick="toAttract()">Turn back</button>
+    <button class="btn" id="enterBtn" disabled style="opacity:.5" onclick="show('bio')">Agreed, continue ▸</button></div>
+</div></div></section>
+
+<section id="bio" class="screen"><div class="center"><div class="card2 panel">
+  <h2>The Ledger of Travelers</h2>
+  <p class="lead">A few notes for the ledger. Answer as you like, or leave any blank.</p>
+  <div class="lab">your age <span class="hintlab">choose one</span></div><div id="q-age"></div>
+  <div class="lab">what you play <span class="hintlab">choose as many as you like</span></div><div id="q-play"></div>
+  <div class="row2"><button class="btn big" onclick="start()">Begin the ascent ▸</button></div>
+</div></div></section>
+
+<section id="trial" class="screen">
+  <div id="thead"><div class="eyebrow" id="teb"></div><div class="ttl" id="tttl"></div></div>
+  <img id="falcon" alt="your falcon"/>
+  <div id="framing" class="panel"></div>
+  <div id="card" class="panel" style="display:none"></div>
+  <div id="toast"></div>
+</section>
+
+<section id="reveal" class="screen"><div class="center"><div class="card3" id="scroll"></div></div>
+  <div id="hero">
+    <div class="tcard" id="tcard" role="button" tabindex="0" aria-label="Your character card. Tap to turn it over." onclick="flipCard()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();flipCard();}"><div class="tflip"><canvas class="tface front" id="tfront" width="750" height="1050"></canvas><canvas class="tface back" id="tback" width="750" height="1050"></canvas></div></div>
+    <div class="heroside"><div class="heroeb">the tower names you</div><div class="heromates" id="heromates"></div><div class="herohint">Tap the card to turn it over</div>
+      <div class="herobtns"><button class="btn" id="herogo" onclick="heroDone()">See your full reading ▸</button><button class="btn ghost" onclick="window._kept=1;downloadCard()">⬇ Save my card</button></div></div>
+  </div></section>
+<div id="scue">▾ scroll for more ▾</div><div id="tip"></div>
+
+<script src="vendor/qrcode.js"></script>
+<script src="js/content.js"></script>
+<script src="js/items.js"></script>
+<script src="js/config.js"></script>
+<script src="js/game.js"></script>
+<script src="js/mfcard.js"></script>
+<script src="js/storybook.js"></script>
+</body>
+</html>

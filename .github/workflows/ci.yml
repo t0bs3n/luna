@@ -1,0 +1,54 @@
+# Every push and pull request: build, then the whole test suite in Chromium, WebKit (Safari) and Firefox,
+# plus the collector against a real MySQL database.
+name: Tests
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    services:
+      mysql:
+        image: mysql:8.0
+        env:
+          MYSQL_ROOT_PASSWORD: root
+          MYSQL_DATABASE: luna_test
+          MYSQL_USER: luna
+          MYSQL_PASSWORD: luna_test_password
+        ports: ['3306:3306']
+        options: >-
+          --health-cmd "mysqladmin ping -h 127.0.0.1 -uroot -proot"
+          --health-interval 5s --health-timeout 5s --health-retries 20
+    env:
+      LUNA_DB_HOST: 127.0.0.1
+      LUNA_DB_NAME: luna_test
+      LUNA_DB_USER: luna
+      LUNA_DB_PASS: luna_test_password
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - uses: actions/setup-node@v4
+        with: { node-version: '22', cache: npm }
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium webkit firefox
+      - name: Build
+        run: python3 tools/build.py
+      - name: The build is reproducible
+        run: |
+          sha256sum dist/index.html dist/r/index.html > /tmp/a
+          python3 tools/build.py > /dev/null
+          sha256sum -c /tmp/a
+      - name: Collector
+        run: python3 tests/collector/test_collector.py
+      - name: Browser tests
+        run: npx playwright test
+      - name: No secrets in the repository
+        run: python3 tools/check_secrets.py
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with: { name: playwright-report, path: playwright-report, retention-days: 14 }

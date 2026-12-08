@@ -1,0 +1,26 @@
+name: Something does not work
+description: A bug in the game, the card, the take-home page or the collector
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: "What happened, and what did you expect?"
+    validations:
+      required: true
+  - type: input
+    id: device
+    attributes:
+      label: "Device and browser"
+      placeholder: "e.g. iPad 9th gen, Safari, iPadOS 26"
+    validations:
+      required: true
+  - type: input
+    id: where
+    attributes:
+      label: "Where"
+      placeholder: "e.g. the demo, luna.alsob.de, a local build"
+  - type: textarea
+    id: steps
+    attributes:
+      label: "How to see it"
+      description: "Steps, and a screenshot if you have one. Please do not paste anyone's take-home link."

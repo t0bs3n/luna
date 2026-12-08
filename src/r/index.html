@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<link rel="icon" href="../favicon.ico" sizes="any"/>
+<title>Your metaframe · The Mage Tower of Choice</title>
+<!--
+  Take-home result page for the festival game ("full report", replaces the old email).
+  The QR code on the iPad encodes  .../r/#v1.<primary>.<secondary>.<16 pole totals>
+  Everything renders from that URL fragment: the fragment is never sent to the server,
+  so opening this page transmits and stores nothing about the participant.
+  It lives in r/ next to the game; the images in heads/ and ../cards/ are fetched from there.
+-->
+<link rel="stylesheet" href="r.css"/>
+</head>
+<body>
+<div id="oops">This scroll seems incomplete. Open the page through the QR code on the Mage Tower’s final screen, and your result will appear here.</div>
+<div id="tcwrap"><div class="eb">your metaframe card</div><div class="tcard" id="tcard" role="button" tabindex="0" aria-label="Your character card. Tap to turn it over." onclick="flipCard()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();flipCard();}"><div class="tflip"><canvas class="tface front" id="tfront" width="750" height="1050"></canvas><canvas class="tface back" id="tback" width="750" height="1050"></canvas></div></div><div class="mates2" id="mates2"></div><div class="hint2">Tap the card to turn it over</div></div>
+<div class="card3" id="scroll" style="display:none"></div>
+<div id="savebar"><button onclick="saveCard()">⬇ Save my card</button></div>
+
+<script src="../js/content.js"></script><script src="result.js"></script>
+<script src="../js/mfcard.js"></script>
+<script src="card.js"></script>
+</body>
+</html>

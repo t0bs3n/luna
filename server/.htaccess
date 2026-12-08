@@ -1,0 +1,4 @@
+# Keep the collector's configuration and SQL files out of reach of the web, if they sit next to collect.php.
+<FilesMatch "^(collect\.config.*\.php|.*\.sql|.*\.md)$">
+  Require all denied
+</FilesMatch>

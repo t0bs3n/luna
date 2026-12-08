@@ -1,0 +1,130 @@
+  /* ===== storybook watercolour layer (Luna 1.12, 4 Dec 2026) =====
+     Applied after the base layout. Alegreya (book serif) and Alegreya SC (small caps) for labels,
+     cream paper with a hand-inked frame for every panel, painted washes for buttons.
+     Display only: every id/class the script uses is unchanged. */
+  @font-face{font-family:"Alegreya";src:url(assets/fonts/alegreya-latin-wght-normal.woff2) format("woff2");font-weight:400 900;font-style:normal;font-display:swap}
+  @font-face{font-family:"Alegreya";src:url(assets/fonts/alegreya-latin-wght-italic.woff2) format("woff2");font-weight:400 900;font-style:italic;font-display:swap}
+  @font-face{font-family:"Alegreya SC";src:url(assets/fonts/alegreya-sc-latin-500-normal.woff2) format("woff2");font-weight:500;font-style:normal;font-display:swap}
+  @font-face{font-family:"Alegreya SC";src:url(assets/fonts/alegreya-sc-latin-700-normal.woff2) format("woff2");font-weight:700;font-style:normal;font-display:swap}
+  :root{--ink:#3b2f22;--ink2:#5e4e3a;--ink3:#7d6b52;--accent:#c08a35;--accdark:#8c6526;--ts:#4f74a6;--tsdark:#3b5c88;
+    --line:rgba(74,58,40,.34);--paper:#f7f1e3;--f:"Alegreya",Georgia,"Iowan Old Style",serif;--sc:"Alegreya SC","Alegreya",Georgia,serif;
+    --frame:var(--inkimg) 36 / 12px stretch;--frame-s:var(--inkimg) 36 / 9px stretch;
+    --pshadow:0 12px 30px rgba(36,26,14,.30);
+    --paperimg:url(assets/sb/paper.jpg);--washimg:url(assets/sb/wash_gold.png);--inkimg:url(assets/sb/inkframe.png)}
+  body{font-family:var(--f);font-size:17px;color:var(--ink)}
+  :focus-visible{outline:3px solid #d9a441;outline-offset:3px}
+
+  /* paper panels with a hand-inked frame */
+  .panel,.card,.card2,.card3,.cover,#framing,#card{background:var(--paper) var(--paperimg) repeat;border:12px solid transparent;border-image:var(--frame);border-radius:16px;box-shadow:var(--pshadow);-webkit-backdrop-filter:none;backdrop-filter:none}
+  .cover{padding:.7rem 1.4rem .9rem}
+  .card2{padding:14px 22px}
+  .card3{padding:10px 14px}
+  #framing{padding:8px 12px}
+  #card{padding:8px}
+  @media (max-width:880px){#card{border-radius:18px 18px 0 0;padding:6px 6px calc(10px + env(safe-area-inset-bottom))}.cover{padding:.6rem .9rem .8rem}}
+  @media (max-width:430px){.card2{padding:10px 12px}}
+
+  /* type */
+  h1.title,.card2 h2,.cardhd .ttl,#thead .ttl{font-family:var(--f);font-weight:700;color:#2f2418;letter-spacing:0}
+  h1.title{font-size:clamp(32px,5.4vw,54px);line-height:1.02}
+  .eyebrow,.lab,.cardhd .kick,#framing .who,.wysdim,.cc h4,.cardport .kin .ttl2,.kick{font-family:var(--sc);font-weight:500;text-transform:lowercase;letter-spacing:.09em;font-size:.95rem;color:var(--accdark)}
+  .cc h4 small{font-family:var(--f);font-style:italic;text-transform:none;letter-spacing:0;font-size:.95em;opacity:.85}
+  .wysdim.ts,.cc.ts h4{color:var(--tsdark)}
+  .subtitle{font-family:var(--f);font-style:italic;font-weight:500;color:var(--accdark);font-size:clamp(16px,1.8vw,19px)}
+  .center .story,.card2 .lead{color:var(--ink2);font-size:clamp(16px,1.9vw,19px);line-height:1.55}
+  #framing .say{font-size:clamp(16px,1.8vw,19px);line-height:1.5}
+  #card .q{font-size:clamp(16px,1.9vw,19.5px)}
+  .hintlab{font-family:var(--f);text-transform:none;letter-spacing:0}
+  .divider,.cardhd .rule{background-image:url(assets/sb/divider.png);opacity:.9;height:20px}
+
+  /* buttons: painted labels */
+  .btn{background:var(--washimg) center/100% 100% no-repeat;color:#2c2012;border:0;border-radius:0;box-shadow:none;
+    font-family:var(--sc);font-weight:700;letter-spacing:.03em;font-size:clamp(18px,2vw,21px);padding:12px 32px;min-height:54px;text-shadow:0 1px 0 rgba(255,246,224,.55);transition:filter .15s,transform .08s}
+  .btn:hover{background-color:transparent;filter:saturate(1.2) brightness(.96)}
+  .btn:active{transform:translateY(1px) rotate(-.6deg)}
+  .btn[disabled]{background:url(assets/sb/wash_stone.png) center/100% 100% no-repeat;color:#5d5444;filter:none}
+  .btn.ghost{background:rgba(255,252,244,.45);border:9px solid transparent;border-image:var(--frame-s);border-radius:12px;padding:5px 22px;color:var(--ink);font-weight:500;text-shadow:none}
+  .btn.ghost:hover{background:rgba(214,168,84,.16)}
+  .btn.big{font-size:clamp(19px,2.4vw,23px);padding:14px 38px}
+  @media (max-width:430px){.btn{padding:11px 22px}.btn.big{font-size:19px;padding:12px 24px}}
+
+  /* trial controls */
+  .opt{background:rgba(255,252,244,.62);border:9px solid transparent;border-image:var(--frame-s);border-radius:12px;padding:4px 8px;margin:6px 0;font-size:clamp(15px,1.7vw,17px);line-height:1.38}
+  .opt:hover{background:rgba(214,168,84,.16);border-color:transparent}
+  .opt:active{background:rgba(214,168,84,.30)}
+  .onum{border:1.5px solid var(--ink2);color:var(--ink);font-family:var(--sc);font-weight:700;font-size:14px;width:25px;height:25px}
+  @media (max-width:430px){.opt{padding:3px 7px;margin:5px 0}}
+  #thead{background:var(--paper) var(--paperimg) repeat;border:10px solid transparent;border-image:var(--inkimg) 36 / 10px stretch;border-radius:14px;padding:.05rem 1rem .2rem;box-shadow:0 6px 16px rgba(36,26,14,.22)}
+  #thead .eyebrow{font-size:.85rem}
+  #rst{background:var(--paper) var(--paperimg);border:1.5px solid var(--ink2);color:var(--ink);font-family:var(--f);font-size:15px}
+  #rst.confirm{background:var(--washimg) center/100% 100%;border-color:var(--accdark);color:#2c2012}
+  #progress{height:9px;top:-1px;background:url(assets/sb/wash_stroke.png) left center/100% 100% no-repeat}
+
+  /* consent and ledger */
+  .oath li::before{content:"\2726";color:var(--accent);font-size:.85em;top:2px}
+  .chk{border:1.5px solid var(--ink2);border-radius:6px;background:#fffaf0}
+  .chk.on{background:var(--washimg) center/160% 160%;border-color:var(--accdark);color:#2c2012}
+  .chip{background:rgba(255,252,244,.6);border:8px solid transparent;border-image:var(--inkimg) 36 / 8px stretch;border-radius:10px;padding:3px 12px;min-height:46px;font-size:clamp(15px,1.6vw,17px)}
+  .chip:hover{background:rgba(214,168,84,.16);border-color:transparent}
+  .chip.on{background:var(--washimg) center/100% 100% no-repeat;color:#2c2012;border-color:transparent;font-weight:600}
+
+  /* full reading */
+  .pill{background:rgba(255,252,244,.55);border:1px solid rgba(74,58,40,.22);border-radius:10px}
+  .pill::before{height:6px;top:-1px;left:10px;right:auto;width:90px;background:url(assets/sb/wash_stroke.png) center/100% 100% no-repeat;opacity:.9}
+  .pill .lab{font-size:.95rem}
+  .pill .val{font-size:clamp(15px,1.75vw,17px)}
+  .essence{font-size:clamp(16px,2vw,19px)}
+  .reading{font-size:clamp(15px,1.8vw,17.5px)}
+  .cardport .frame{border:1px solid var(--line);background-color:#efe5cf}
+  .cardport .kin{background:rgba(255,252,244,.55);border:1px solid rgba(74,58,40,.22)}
+  .mate i,.mates i{border:1.5px solid var(--ink2);background-color:#efe5cf}
+  .wystrack{background:#e6dac0;height:5px}
+  .wysmid{background:rgba(74,58,40,.45)}
+  .wysdot{border:2.5px solid #fbf6ea;background:var(--accent)}
+  .wysdot.ts{background:var(--ts)}
+  .wyspole{font-size:12px}
+  .wysflav,.matenote,.wysnote,.spokenote,.hint,.qrnote{color:var(--ink3)}
+  .cav,.center .cav{color:var(--ink3);font-style:italic}
+  .cav.ainote,.center .cav.ainote{font-size:11px;margin-top:3px;opacity:.85}
+  .qrwrap img{border:1px solid var(--line)}
+  .cardbrand span,#brand span{background:rgba(59,47,34,.72);border-radius:6px}
+  #toast,#scue,#tip{background:var(--paper) var(--paperimg);border:1px solid var(--line)}
+  #scue{font-family:var(--sc);text-transform:lowercase;letter-spacing:.08em;font-size:14px}
+
+  /* ===== two-step reveal: the trading card first, the full reading after ===== */
+  #hero{position:absolute;inset:0;z-index:28;display:none;flex-direction:column;align-items:center;justify-content:center;gap:12px;
+    padding:max(14px,env(safe-area-inset-top)) 16px max(24px,calc(16px + env(safe-area-inset-bottom)));text-align:center;
+    background:radial-gradient(95% 85% at 50% 45%,rgba(30,22,12,.34),rgba(30,22,12,.70))}
+  body.heroon #scue{display:none!important}
+  #hero .heroeb{order:-1}
+  #reveal.hero #hero{display:flex}
+  #reveal.hero .center{opacity:0;pointer-events:none}
+  #reveal:not(.hero) .center{transition:opacity .45s ease}
+  #hero .heroeb{font-family:var(--sc);text-transform:lowercase;letter-spacing:.1em;font-size:1.05rem;color:#fbf3df;text-shadow:0 1px 6px rgba(20,14,8,.6)}
+  .tcard{--cw:min(86vw,calc((100vh - 262px) * .714),430px);width:var(--cw);height:calc(var(--cw) * 1.4);perspective:1800px;cursor:pointer;flex:0 0 auto;-webkit-user-select:none;user-select:none}
+  .tflip{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .85s cubic-bezier(.25,.7,.2,1)}
+  .tcard.flipped .tflip{transform:rotateY(180deg)}
+  .tface{position:absolute;inset:0;width:100%;height:100%;-webkit-backface-visibility:hidden;backface-visibility:hidden;border-radius:3.2%;box-shadow:0 20px 44px rgba(16,10,4,.50),0 2px 6px rgba(16,10,4,.3);background:#efe5cf}
+  .tface.back{transform:rotateY(180deg)}
+  /* Safari ignores backface-visibility on canvas faces: hide the face turned away as well */
+  .tface.front{transform:rotateY(0deg)}.tface{transition:visibility 0s .14s}.tcard:not(.flipped) .tface.back,.tcard.flipped .tface.front{visibility:hidden}
+  .tcard.deal{animation:deal 1s cubic-bezier(.2,.75,.25,1) both}
+  @keyframes deal{from{opacity:0;transform:translateY(46px) rotate(-5deg) scale(.86)}to{opacity:1;transform:none}}
+  #hero .heromates{color:#fbf3df;font-size:16.5px;line-height:1.4;text-shadow:0 1px 6px rgba(20,14,8,.75)}
+  #hero .heromates b{color:#ffe2a3;font-weight:700}
+  #hero .herohint{font-style:italic;color:#f6ecd6;font-size:15px;text-shadow:0 1px 5px rgba(20,14,8,.7)}
+  #hero .herobtns{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+  #hero .btn.ghost{background:rgba(247,241,227,.92)}
+  .backtocard{display:block;margin:2px auto 8px;background:none;border:0;color:var(--accdark);font-family:var(--f);font-style:italic;font-size:15px;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+  #hero .heroside{display:contents}
+  /* wide screens (tablets, desktop, phones held sideways): card on the left, words and buttons beside it */
+  @media (min-aspect-ratio:1/1){
+    #hero{flex-direction:row;gap:clamp(22px,4vw,56px);padding:16px 70px}
+    .tcard{--cw:min(calc((100vh - 96px) * .714),500px)}
+    #hero .heroside{display:flex;flex-direction:column;gap:14px;align-items:center;max-width:340px}
+    #hero .herobtns{flex-direction:column;align-items:stretch}
+  }
+  @media (min-aspect-ratio:1/1) and (max-height:520px){.tcard{--cw:calc((100vh - 24px) * .714)}#hero{padding:10px 60px}#hero .heroeb{display:none}}
+  @media (prefers-reduced-motion:reduce){.tflip{transition:none}.tface{transition:none}.tcard.deal{animation:none}#reveal .center{transition:none}}
+  /* zoom stays allowed for people who need it (WCAG 1.4.4); a quick double tap on a control should not zoom */
+  button,.btn,.opt,.chip,.tcard,a{touch-action:manipulation}

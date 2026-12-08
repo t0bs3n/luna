@@ -1,0 +1,17 @@
+{
+  "name": "luna",
+  "private": true,
+  "description": "The Mage Tower of Choice: a storified metaframe self-assessment for festivals and classrooms",
+  "license": "MIT",
+  "scripts": {
+    "build": "python3 tools/build.py",
+    "serve": "node tests/serve.mjs dist 8080",
+    "dev": "node tests/serve.mjs src 8080",
+    "test": "python3 tools/build.py && playwright test",
+    "test:collector": "python3 tests/collector/test_collector.py"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
+    "@playwright/test": "1.63.0"
+  }
+}

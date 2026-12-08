@@ -1,0 +1,68 @@
+# Deploy to the live server (luna.alsob.de) by hand: Actions > Deploy to luna.alsob.de > Run workflow.
+# Builds with the collector on, runs the tests, then copies dist/ to the web root over SSH.
+# Files on the server that are not in dist/ (collect.php, its configuration) are never touched or deleted.
+# Setup: docs/DEPLOY.md, section "Deploying from GitHub".
+name: Deploy to luna.alsob.de
+on:
+  workflow_dispatch:
+    inputs:
+      confirm:
+        description: 'Type the version you are deploying, e.g. luna-1.12'
+        required: true
+      collector:
+        description: 'Also upload server/collect.php (only when it changed)'
+        type: boolean
+        default: false
+permissions:
+  contents: read
+concurrency:
+  group: production
+  cancel-in-progress: false
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment: production
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - uses: actions/setup-node@v4
+        with: { node-version: '22', cache: npm }
+      - name: The typed version matches the build
+        run: |
+          v=$(grep -o 'const APP_VERSION="[^"]*"' src/js/config.js | cut -d'"' -f2)
+          test "$v" = "${{ inputs.confirm }}" || { echo "You typed '${{ inputs.confirm }}' but the build is '$v'"; exit 1; }
+          grep -q "\"mtoc-$v\"" src/sw.js || { echo "sw.js cache name does not match $v"; exit 1; }
+      - name: Test (collector off)
+        run: |
+          npm ci && npx playwright install --with-deps chromium webkit
+          python3 tools/build.py
+          npx playwright test --project=logic --project="iPad (Safari)" --project="iPhone 15 (Safari)" --project="Pixel 7 (Chrome)"
+      - name: Build for production (collector on)
+        env:
+          LUNA_ENDPOINT: ${{ secrets.LUNA_ENDPOINT }}
+          LUNA_RESULT_URL: https://luna.alsob.de/r/
+          LUNA_OPERATOR_PIN: ${{ secrets.LUNA_OPERATOR_PIN }}
+        run: |
+          test -n "$LUNA_ENDPOINT" || { echo "Secret LUNA_ENDPOINT is not set"; exit 1; }
+          python3 tools/build.py
+          echo "### Deployed ${{ inputs.confirm }}" >> "$GITHUB_STEP_SUMMARY"
+          echo '```' >> "$GITHUB_STEP_SUMMARY"; (cd dist && sha256sum index.html r/index.html sw.js) >> "$GITHUB_STEP_SUMMARY"; echo '```' >> "$GITHUB_STEP_SUMMARY"
+      - name: Copy to the server
+        env:
+          SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+          KNOWN_HOSTS: ${{ secrets.DEPLOY_KNOWN_HOSTS }}
+          TARGET: ${{ secrets.DEPLOY_USER }}@${{ secrets.DEPLOY_HOST }}:${{ secrets.DEPLOY_PATH }}
+        run: |
+          install -m 700 -d ~/.ssh
+          printf '%s\n' "$SSH_KEY" > ~/.ssh/id_deploy && chmod 600 ~/.ssh/id_deploy
+          printf '%s\n' "$KNOWN_HOSTS" > ~/.ssh/known_hosts
+          export RSYNC_RSH="ssh -i ~/.ssh/id_deploy -o StrictHostKeyChecking=yes"
+          rsync -rlt --checksum --itemize-changes dist/ "$TARGET/"
+          if [ "${{ inputs.collector }}" = "true" ]; then rsync -rlt --checksum --itemize-changes server/collect.php server/.htaccess "$TARGET/"; fi
+      - name: Smoke test
+        run: |
+          curl -fsS https://luna.alsob.de/ | grep -q "APP_VERSION=\"${{ inputs.confirm }}\""
+          curl -fsS https://luna.alsob.de/collect.php | grep -q "collector is live"
+          echo "live: ${{ inputs.confirm }}" >> "$GITHUB_STEP_SUMMARY"
