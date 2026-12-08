@@ -33,7 +33,7 @@ jobs:
         run: |
           v=$(grep -o 'const APP_VERSION="[^"]*"' src/js/config.js | cut -d'"' -f2)
           test "$v" = "${{ inputs.confirm }}" || { echo "You typed '${{ inputs.confirm }}' but the build is '$v'"; exit 1; }
-          grep -q "\"mtoc-$v\"" src/sw.js || { echo "sw.js cache name does not match $v"; exit 1; }
+          grep -q "\"mtoc-$v\"" src/sw.js || { echo "sw.js cache name does not match $v"; exit 1; }   # the build adds a fingerprint
       - name: Test (collector off)
         run: |
           npm ci && npx playwright install --with-deps chromium webkit

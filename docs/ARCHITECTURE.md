@@ -33,4 +33,4 @@ Images in `src/assets/` are stored already encoded for delivery, so the build on
 
 ## Versions and caches
 
-`APP_VERSION` in `src/js/config.js` goes into every record. The service worker caches the app under `mtoc-<version>`; a new cache name is what makes an installed iPad pick up a new build the next time it is online. A test checks that the two agree.
+`APP_VERSION` in `src/js/config.js` goes into every record. The service worker caches the app under `mtoc-<version>-<fingerprint>`, where the build computes the fingerprint from the built files, so every build has its own cache name. The game asks for a newer build each time it starts. When one has arrived, it reloads at once if it is on the title screen, and otherwise the next time it returns there, so nobody is interrupted mid-climb. Tests check that the version and the cache name agree, and that an update arrives in both situations.

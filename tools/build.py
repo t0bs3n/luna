@@ -22,7 +22,7 @@ Configuration, all optional, read from the environment:
   LUNA_DEMO          1 adds a small banner saying nothing is recorded (the public demo; needs the collector off)
   LUNA_OUT           output folder, default dist
 """
-import base64, glob, json, os, re, shutil, sys
+import base64, glob, hashlib, json, os, re, shutil, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = os.path.join(ROOT, "src")
@@ -189,6 +189,20 @@ def main():
         if f == "index.html" or f.endswith((".js", ".css")):
             continue
         (shutil.copytree if os.path.isdir(p) else shutil.copy)(p, os.path.join(OUT, "r", f))
+    # every build gets its own cache name, so a device that has the app stored picks up any new build
+    h = hashlib.sha256()
+    for d, _, fs in sorted(os.walk(OUT)):
+        for f in sorted(fs):
+            if f != "sw.js":
+                with open(os.path.join(d, f), "rb") as fh:
+                    h.update(os.path.relpath(os.path.join(d, f), OUT).encode() + b"\0" + fh.read())
+    swp = os.path.join(OUT, "sw.js")
+    with open(swp, encoding="utf-8") as f:
+        sw = f.read()
+    sw, n = re.subn(r'const CACHE = "(mtoc-[^"]+)";', lambda m: 'const CACHE = "%s-%s";' % (m.group(1), h.hexdigest()[:10]), sw, count=1)
+    assert n == 1, "cache name not found in sw.js"
+    with open(swp, "w", encoding="utf-8") as f:
+        f.write(sw)
     on = bool(os.environ.get("LUNA_ENDPOINT"))
     print("built %s: index.html %d bytes, collector %s" % (os.path.relpath(OUT, ROOT), os.path.getsize(os.path.join(OUT, "index.html")), "ON" if on else "off"))
 

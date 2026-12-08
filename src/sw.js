@@ -2,8 +2,8 @@
    The game is a single self-contained index.html (all art inlined), so caching the
    shell makes the whole experience work fully offline. The collector POST always goes
    to the network; runs made offline are queued in the app and synced when back online. */
-// Bump this whenever you ship a new build (keep it in step with APP_VERSION in the game).
-// Installed iPads only pick up a new index.html when this cache name changes.
+// Installed devices pick up a new build only when this cache name changes. Keep the version in step with
+// APP_VERSION; tools/build.py appends a fingerprint of the built files, so every build gets its own name.
 const CACHE = "mtoc-luna-1.12";
 const SHELL = [
   "./", "./index.html", "./manifest.webmanifest",

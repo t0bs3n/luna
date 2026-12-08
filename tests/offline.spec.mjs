@@ -18,5 +18,5 @@ test('cache name and app version agree', async ({ page, request }) => {
   await page.goto('index.html');
   const v = await page.evaluate(() => APP_VERSION);
   const sw = await (await request.get('sw.js')).text();
-  expect(sw).toContain(`"mtoc-${v}"`);
+  expect(sw).toMatch(new RegExp(`"mtoc-${v.replace(/\./g, "\\.")}-[0-9a-f]{10}"`));
 });

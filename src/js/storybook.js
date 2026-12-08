@@ -38,7 +38,13 @@ async function prefetchPortraits(){if(!window.fetch||_saveData()||(_isPhone()&&!
   for(const u of Object.values(CARD_ASSETS)){try{await new Promise(res=>{const i=new Image();i.onload=i.onerror=res;i.src=u;});}catch(e){}}}
 window.addEventListener("load",()=>setTimeout(prefetchPortraits,1500));
 // ---- boot: register the offline service worker, and push any runs left from a previous offline session ----
-if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));}
+if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").then(r=>r.update()).catch(()=>{}));   // ask for a newer build on every start (fails quietly offline)
+  // a newer build has taken over (every build has its own cache name): show it, but never in the middle of a climb.
+  // On the title screen the page reloads at once; otherwise it reloads the next time the game returns to the title.
+  const _hadSW=!!navigator.serviceWorker.controller;
+  navigator.serviceWorker.addEventListener("controllerchange",()=>{if(!_hadSW||window._swReload)return;window._swReload=1;
+    if(document.querySelector("#attract.on"))location.reload();});
+  const _toAttract1=toAttract;toAttract=function(){if(window._swReload===1){window._swReload=2;location.reload();return;}_toAttract1();};}
 flushQueue();
 document.getElementById("stage").style.backgroundImage=`url(${SCENES.scene_hub})`;
 document.getElementById("falcon").src=document.querySelector("#attract .fal").src;
