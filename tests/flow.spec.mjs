@@ -19,7 +19,9 @@ for (const motion of ['no-preference', 'reduce']) {
         await page.click('#attract'); await page.waitForTimeout(400);
       }
       await noScroll('title');
-      await page.click('#attract'); await expect(page.locator('#prologue')).toHaveClass(/on/);
+      // the skip tap can coincide with the intro ending by itself, and then already opens the prologue
+      if (!(await page.evaluate(() => document.querySelector('#prologue.on') !== null))) await page.click('#attract');
+      await expect(page.locator('#prologue')).toHaveClass(/on/);
       await noScroll('prologue');
       await page.click('#prologue .btn');
       await page.click('#consent .agree'); await page.click('#enterBtn');

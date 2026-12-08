@@ -296,19 +296,23 @@ function rstTap(){const b=document.getElementById("rst");if(b.classList.contains
 // stopping or hiding it changes nothing on screen. Nothing plays with reduced motion, and the chamber
 // timelapse is always stopped before the answer options appear.
 const INTRO_SRC="assets/intro_scene_hub.mp4";
+const PAINT_RATE=2.5;   // playback speed of the paint-ins: intro 8.5 s and chambers 6 s play in about 3.4 s and 2.4 s
+function _rate(v){try{v.defaultPlaybackRate=PAINT_RATE;v.playbackRate=PAINT_RATE;}catch(e){}}
+// WebKit does not always fire "ended" for these videos, so the end is also taken from the playback position
+function _onEnd(v,fn){v.onended=fn;v.ontimeupdate=()=>{if(v.duration&&v.currentTime>=v.duration-0.1)fn();};}
 const _tl={};let _introURL=null;
 function _blobURL(src){if(src.indexOf("data:")!==0)return src;const b=atob(src.split(",")[1]),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return URL.createObjectURL(new Blob([u],{type:"video/mp4"}));}
-function endIntro(){clearTimeout(window._introT);document.body.classList.remove("intro");const v=document.getElementById("intro");try{v.pause();}catch(e){}v.style.display="none";}
+function endIntro(){clearTimeout(window._introT);document.body.classList.remove("intro");const v=document.getElementById("intro");v.ontimeupdate=null;try{v.pause();}catch(e){}v.style.display="none";}
 function playIntro(){try{if(_reduced())return;const v=document.getElementById("intro");if(!_introURL)_introURL=_blobURL(INTRO_SRC);
   if(v.src!==_introURL)v.src=_introURL;
   const cc=[document.querySelector("#attract .center"),document.getElementById("brand"),document.getElementById("vignette")];
   cc.forEach(x=>x&&(x.style.transition="none"));document.body.classList.add("intro");void document.body.offsetWidth;cc.forEach(x=>x&&(x.style.transition=""));
-  v.style.display="block";v.currentTime=0;v.onended=endIntro;const p=v.play();if(p&&p.catch)p.catch(endIntro);
-  clearTimeout(window._introT);window._introT=setTimeout(endIntro,12000);}catch(e){endIntro();}}
+  v.style.display="block";v.currentTime=0;_rate(v);_onEnd(v,endIntro);const p=v.play();if(p&&p.catch)p.catch(endIntro);
+  clearTimeout(window._introT);window._introT=setTimeout(endIntro,5000);}catch(e){endIntro();}}
 document.addEventListener("click",e=>{if(document.body.classList.contains("intro")&&e.target.closest&&e.target.closest("#attract")){e.stopPropagation();e.preventDefault();endIntro();}},true);
-function stopPaint(){const v=document.getElementById("paint");if(!v)return;try{v.pause();}catch(e){}v.style.display="none";}
+function stopPaint(){const v=document.getElementById("paint");if(!v)return;v.ontimeupdate=null;try{v.pause();}catch(e){}v.style.display="none";}
 function playPaint(img){stopPaint();if(_reduced()||!_tl[img])return;const v=document.getElementById("paint");
-  v.src=_tl[img];v.currentTime=0;v.style.display="block";v.onended=stopPaint;const p=v.play();if(p&&p.catch)p.catch(stopPaint);}
+  v.src=_tl[img];v.currentTime=0;_rate(v);v.style.display="block";_onEnd(v,stopPaint);const p=v.play();if(p&&p.catch)p.catch(stopPaint);}
 async function prefetchPaint(){if(_reduced()||!window.fetch||_saveData())return;
   for(const D of ALL){if(_tl[D.img])continue;try{const r=await fetch("tl/"+D.img+".mp4");if(!r.ok)continue;_tl[D.img]=URL.createObjectURL(await r.blob());}catch(e){}}}
 const _toAttract0=toAttract;toAttract=function(){_toAttract0();playIntro();};

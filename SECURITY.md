@@ -2,7 +2,7 @@
 
 ## Reporting a problem
 
-If you find a way to get at participants' data, to make the collector store something it should not, or to make the game or the take-home page run code they should not, please do not open a public issue. Use GitHub's private vulnerability reporting (the **Security** tab of this repository, "Report a vulnerability"). You will hear back within a week.
+If you find a way to get at participants' data, to make the collector store something it should not, or to make the game or the take-home page run code they should not, please do not open a public issue. Use GitHub's private vulnerability reporting: the **Security and quality** tab of this repository, "Report a vulnerability" (or https://github.com/t0bs3n/luna/security/advisories/new). You will hear back within a week.
 
 ## How Luna is built to be safe
 
