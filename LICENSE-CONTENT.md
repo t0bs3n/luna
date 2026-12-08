@@ -13,3 +13,5 @@ You may share and adapt the content for non-commercial purposes, including resea
 If you adapt the instrument, please say so wherever you report results, and do not present them as results of Luna: changed items give a different instrument. The caveat in the README travels with the content.
 
 Not covered by this licence: the code (MIT, see `LICENSE`), the Alegreya fonts (SIL Open Font Licence, `src/assets/fonts/OFL_Alegreya.txt`) and the QR code generator (MIT, `src/vendor/qrcode.js`). The University of Agder and metagame logos are trademarks of their owners and are not licensed for reuse.
+
+The sixteen metaframe Style symbols in `src/mf/` are metagame's design (© metagame, 2026). They are used in Luna with permission and recoloured to its palette with metagame's agreement. They are not covered by CC BY-NC and may not be reused without metagame's permission.

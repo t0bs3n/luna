@@ -10,7 +10,7 @@
   const ap=(typeof AUG!=="undefined"&&AUG.poles&&AUG.poles[p])||{};
   window._cardData={primary:p,secondary:s,title:POETIC[p+"|"+s]||TITLE[p],archetype:ARCH[p+"|"+s]||"",
     reading:_stop(ARCHDESC[p+"|"+s]||DESC[p]||ap.description||""),mates:[m1,m2],mateSubs:[SUB[m1]||"",SUB[m2]||""],
-    matePortraits:["../cards/portrait_"+SPRITE[m1]+".png","../cards/portrait_"+SPRITE[m2]+".png"],mateFallbacks:["heads/head_"+SPRITE[m1]+".png","heads/head_"+SPRITE[m2]+".png"],
+    matePortraits:["../cards/portrait_"+SPRITE[m1]+".png","../cards/portrait_"+SPRITE[m2]+".png"],mateFallbacks:["heads/head_"+SPRITE[m1]+".png","heads/head_"+SPRITE[m2]+".png"],mateSymbols:[symbolOf(m1),symbolOf(m2)],
     dims:DIMS.map(D=>({id:D.id,L:D.L,R:D.R,net:(t[D.R]||0)-(t[D.L]||0)})),
     portrait:"../cards/portrait_"+SPRITE[p]+".png",portraitFallback:"heads/head_"+SPRITE[p]+".png",
     assets:{paper:"../cards/card_paper.jpg",frame:"../cards/card_frame.png",wash:"../cards/card_wash.png",divider:"../cards/divider.png"}};

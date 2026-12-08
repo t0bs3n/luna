@@ -128,3 +128,7 @@
   @media (prefers-reduced-motion:reduce){.tflip{transition:none}.tface{transition:none}.tcard.deal{animation:none}#reveal .center{transition:none}#attract .center,#brand,#vignette{transition:none}}
   /* zoom stays allowed for people who need it (WCAG 1.4.4); a quick double tap on a control should not zoom */
   button,.btn,.opt,.chip,.tcard,a{touch-action:manipulation}
+  /* metaframe symbols in "Where you stand": beside the dimension name; on narrow screens the name sits above the bar */
+  .wysdim{display:flex;align-items:center;gap:8px}.wysdim .sym{width:32px;height:32px;flex:0 0 32px;display:inline-block}
+  .wysgrid{grid-template-columns:166px 1fr}
+  @media (max-width:560px){.wysgrid{grid-template-columns:1fr;gap:2px}.wysdim .sym{width:28px;height:28px;flex-basis:28px}}

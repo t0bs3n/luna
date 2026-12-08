@@ -151,7 +151,8 @@ def build_game():
     # images chosen at run time come from maps injected below
     for old, new in (("`url(assets/${D.img}.jpg)`", "`url(${CHAMBERS[D.img]})`"),
                      ("`url(assets/${bg}.jpg)`", "`url(${SCENES[bg]})`"),
-                     ("`assets/ui/head_${SPRITE[p]}.png`", "HEADS[SPRITE[p]]")):
+                     ("`assets/ui/head_${SPRITE[p]}.png`", "HEADS[SPRITE[p]]"),
+                     ("`mf/symbol_${SPRITE[p]}.png`", "SYMBOLS[SPRITE[p]]")):
         assert old in t, "dynamic image lookup not found: " + old
         t = t.replace(old, new)
     for rel in STATIC:
@@ -161,9 +162,10 @@ def build_game():
     chambers = {name(f): data_uri(os.path.basename(f)) for f in sorted(glob.glob(os.path.join(SRC, "assets", "chamber_*.jpg"))) if name(f) in needed}
     scenes = {name(f): data_uri(os.path.basename(f)) for f in sorted(glob.glob(os.path.join(SRC, "assets", "scene_*.jpg")))}
     heads = {name(f)[5:]: data_uri("ui/" + os.path.basename(f)) for f in sorted(glob.glob(os.path.join(SRC, "assets", "ui", "head_pole_*.png")))}
-    assert len(chambers) == len(needed) >= 10 and len(scenes) >= 5 and len(heads) == 16
+    symbols = {name(f)[7:]: "data:image/png;base64," + base64.b64encode(open(f, "rb").read()).decode() for f in sorted(glob.glob(os.path.join(SRC, "mf", "symbol_pole_*.png")))}
+    assert len(chambers) == len(needed) >= 10 and len(scenes) >= 5 and len(heads) == 16 and len(symbols) == 16
     js_map = lambda d: "{" + ",".join('"%s":"%s"' % kv for kv in d.items()) + "}"
-    t = t.replace("<script>\n", "<script>\nconst CHAMBERS=%s;\nconst SCENES=%s;\nconst HEADS=%s;\n" % (js_map(chambers), js_map(scenes), js_map(heads)), 1)
+    t = t.replace("<script>\n", "<script>\nconst CHAMBERS=%s;\nconst SCENES=%s;\nconst HEADS=%s;\nconst SYMBOLS=%s;\n" % (js_map(chambers), js_map(scenes), js_map(heads), js_map(symbols)), 1)
     left = re.findall(r"assets/", t)
     assert not left, "unresolved asset references: %d" % len(left)
     assert "—" not in t, "an em dash slipped into the game"
@@ -181,7 +183,7 @@ def main():
     assert "—" not in takehome, "an em dash slipped into the take-home page"
     with open(os.path.join(OUT, "r", "index.html"), "w", encoding="utf-8") as f:
         f.write(takehome)
-    for d in ("cards", "icons"):
+    for d in ("cards", "icons", "mf"):
         shutil.copytree(os.path.join(SRC, d), os.path.join(OUT, d))
     for f in ("sw.js", "manifest.webmanifest", "favicon.ico"):
         shutil.copy(os.path.join(SRC, f), OUT)

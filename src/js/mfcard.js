@@ -68,8 +68,9 @@ var MFCard = (function () {
   function medallion(ctx, im, cx, cy, r, rgb) {
     ctx.save(); ctx.beginPath(); ctx.arc(cx, cy, r, 0, 2 * Math.PI); ctx.closePath();
     ctx.fillStyle = "rgba(" + rgb + ",0.30)"; ctx.fill(); ctx.clip();
-    if (im) { var b = bbox(im), sz = Math.min(b.h * 0.52, b.w * 1.0), sx0 = b.x + b.w / 2 - sz / 2, sy0 = b.y - sz * 0.03;
-      ctx.drawImage(im, sx0, sy0, sz, sz, cx - r, cy - r, 2 * r, 2 * r); }
+    if (im) {   // the whole figure, so the costume shows who it is (the Tank's shield, the Bard's lute)
+      var b = bbox(im), k = (2 * r * 0.86) / Math.max(b.h, b.w);
+      ctx.drawImage(im, cx - (b.x + b.w / 2) * k, cy - (b.y + b.h / 2) * k + r * 0.04, im.width * k, im.height * k); }
     ctx.restore();
     ctx.beginPath(); ctx.arc(cx, cy, r, 0, 2 * Math.PI); ctx.lineWidth = 2.6; ctx.strokeStyle = INK2; ctx.stroke();
   }
@@ -153,7 +154,8 @@ var MFCard = (function () {
   function back(d) {
     var c = canvas(), ctx = c.getContext("2d"), a = d.assets, m = d.mates || [], mp = d.matePortraits || [], mf = d.mateFallbacks || [];
     var loads = [0, 1].map(function (k) { return img(mp[k]).then(function (im) { return im || img(mf[k]); }); });
-    return Promise.all([base(ctx, a)].concat(loads)).then(function (r) {
+    var symbols = [0, 1].map(function (k) { return d.mateSymbols && d.mateSymbols[k] ? img(d.mateSymbols[k]) : Promise.resolve(null); });
+    return Promise.all([base(ctx, a)].concat(loads, symbols)).then(function (r) {
       var frameImg = r[0];
       sc(ctx, "stat card", W / 2, 80, 21, 500, INK2, "center", 0.14);
       var tt = fit(ctx, d.title, 600, 1, "700", 36, 26);
@@ -179,7 +181,9 @@ var MFCard = (function () {
           var col = k === 0 ? 70 : W / 2 + 10, cx = col + 48, cy = 916, dm = dimOf(d, m[k]);
           medallion(ctx, r[1 + k], cx, cy, 44, HUE[dm && dm.id] || "192,150,80");
           ctx.textAlign = "left"; ctx.fillStyle = INK; ctx.font = "700 24px " + SERIF;
-          ctx.fillText(aan(m[k]).charAt(0).toUpperCase() + aan(m[k]).slice(1) + " " + m[k], col + 104, 908);
+          var nm = aan(m[k]).charAt(0).toUpperCase() + aan(m[k]).slice(1) + " " + m[k];
+          ctx.fillText(nm, col + 104, 908);
+          if (r[3 + k]) ctx.drawImage(r[3 + k], col + 104 + ctx.measureText(nm).width + 10, 883, 32, 32);   // the metaframe symbol of that Style
           var sub = (d.mateSubs || [])[k] || "", fs = 19; ctx.font = "italic 400 " + fs + "px " + SERIF;
           while (fs > 14 && ctx.measureText(sub).width > 230) { fs--; ctx.font = "italic 400 " + fs + "px " + SERIF; }
           ctx.fillStyle = INK2; ctx.fillText(sub, col + 104, 936);

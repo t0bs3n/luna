@@ -52,6 +52,7 @@ function quad(group,totals){
 
 // 1.11: pole one-liners, verbatim from the deployed metaframe.alsob.de v3 copy (same
 // constant as in index_src.html; keep the two in sync).
+const symbolOf=p=>"../mf/symbol_"+SPRITE[p]+".png";   // metaframe Style symbols, see LICENSE-CONTENT.md
 function wys(totals){
   const PMD={learning:1,deciding:1,creating:1,contributing:1};
   const rows=DIMS.map(D=>{
@@ -62,7 +63,7 @@ function wys(totals){
     const flav=lean?FLAV[lean]:FLAV_BAL;
     return `<div class="wysrow">
       <div class="wysgrid">
-        <span class="wysdim ${g}">${D.label}</span>
+        <span class="wysdim ${g}">${lean?`<img class="sym" src="${symbolOf(lean)}" alt="${lean} symbol" width="32" height="32">`:`<i class="sym"></i>`}<span>${D.label}</span></span>
         <span class="wystrack"><i class="wysmid"></i><i class="wysdot ${g}" style="left:${pos}%"></i>
           <em class="wyspole l${lean===D.L?" on":""}">${D.L}</em>
           <em class="wyspole r${lean===D.R?" on":""}">${D.R}</em></span>

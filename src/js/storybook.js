@@ -7,7 +7,7 @@ function cardData(){
   const R=window._record;if(!R)return null;const p=R.primary,s=R.secondary,c=R.coreTotals||{};
   return {primary:p,secondary:s,title:POETIC[p+"|"+s]||TITLE[p],archetype:ARCH[p+"|"+s]||"",reading:(R.summary&&R.summary.reading)||"",
     mates:(R.summary&&R.summary.teammates)||[],mateSubs:((R.summary&&R.summary.teammates)||[]).map(m=>SUB[m]||""),
-    matePortraits:((R.summary&&R.summary.teammates)||[]).map(m=>_pt[SPRITE[m]]||("cards/portrait_"+SPRITE[m]+".png")),mateFallbacks:((R.summary&&R.summary.teammates)||[]).map(m=>HEADS[SPRITE[m]]),dims:DIMS.map(D=>({id:D.id,L:D.L,R:D.R,net:(c[D.R]||0)-(c[D.L]||0)})),
+    matePortraits:((R.summary&&R.summary.teammates)||[]).map(m=>_pt[SPRITE[m]]||("cards/portrait_"+SPRITE[m]+".png")),mateFallbacks:((R.summary&&R.summary.teammates)||[]).map(m=>HEADS[SPRITE[m]]),mateSymbols:((R.summary&&R.summary.teammates)||[]).map(symbolOf),dims:DIMS.map(D=>({id:D.id,L:D.L,R:D.R,net:(c[D.R]||0)-(c[D.L]||0)})),
     portrait:_pt[SPRITE[p]]||("cards/portrait_"+SPRITE[p]+".png"),portraitFallback:`assets/ui/head_${SPRITE[p]}.png`,assets:CARD_ASSETS};
 }
 function flipCard(){document.getElementById("tcard").classList.toggle("flipped");}

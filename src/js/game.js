@@ -110,6 +110,8 @@ function quad(group,totals){
 // is more model information, not more flattery. The dot alone carries the lean, matching the
 // charts; there are deliberately no strength words. The balanced branch cannot occur with the
 // festival short form (one graded trial per dimension, net is never 0) but guards the long form.
+// the metaframe Style symbols (metagame's design, recoloured gold and blue by layer; see LICENSE-CONTENT.md)
+const symbolOf=p=>`mf/symbol_${SPRITE[p]}.png`;
 function wys(dims){
   const PMD={learning:1,deciding:1,creating:1,contributing:1};
   const rows=dims.map(d=>{
@@ -119,7 +121,7 @@ function wys(dims){
     const flav=lean?FLAV[lean]:FLAV_BAL;
     return `<div class="wysrow">
       <div class="wysgrid">
-        <span class="wysdim ${g}">${DIMLABEL[d.dimension]}</span>
+        <span class="wysdim ${g}">${lean?`<img class="sym" src="${symbolOf(lean)}" alt="${lean} symbol" width="32" height="32">`:`<i class="sym"></i>`}<span>${DIMLABEL[d.dimension]}</span></span>
         <span class="wystrack"><i class="wysmid"></i><i class="wysdot ${g}" style="left:${pos}%"></i>
           <em class="wyspole l${lean===d.left?" on":""}">${d.left}</em>
           <em class="wyspole r${lean===d.right?" on":""}">${d.right}</em></span>

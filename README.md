@@ -71,4 +71,4 @@ The code is under the [MIT licence](LICENSE). The content (the items, the archet
 
 ## Credits
 
-Luna and the metaframe were developed by Tobias M. Scholz at the University of Agder, together with metagame; the framework was formulated with Friederike Lenke and Matthias Ruhland. The illustrations were made with AI image tools and reviewed by the metaframe team, as the game itself says on its title screen.
+Luna and the metaframe were developed by Tobias M. Scholz at the University of Agder, together with metagame; the framework was formulated with Friederike Lenke and Matthias Ruhland. The illustrations were made with AI image tools and reviewed by the metaframe team, as the game itself says on its title screen. The sixteen Style symbols are metagame's design, used with permission.
