@@ -145,7 +145,7 @@
   .cardbrand{display:flex;justify-content:center;gap:10px;margin-top:14px}
   .cardbrand span{display:inline-flex;align-items:center;background:rgba(40,28,14,.72);border-radius:8px;padding:0 12px;height:42px}
   .cardbrand img{height:22px;display:block}
-  .cardbrand img.mg{height:34px}
+  .cardbrand img.mg{height:17px}
   @media (max-width:680px){.cardbody{flex-direction:column;align-items:center}
     .cardport{width:100%;flex-direction:row;flex-wrap:wrap;justify-content:center;column-gap:2%;align-items:flex-start}
     .cardport .kin{order:3;width:min(100%,330px)}
@@ -159,7 +159,7 @@
   #brand{position:fixed;left:0;right:0;bottom:max(10px,env(safe-area-inset-bottom));z-index:40;display:flex;justify-content:space-between;align-items:flex-end;padding:0 max(12px,2.2vw);pointer-events:none}
   #brand span{pointer-events:auto;cursor:default;background:rgba(40,28,14,.55);border-radius:8px;padding:0 12px;height:42px;display:flex;align-items:center}
   #brand img{display:block;height:26px}
-  #brand img.mg{height:38px}
+  #brand img.mg{height:20px}
   body.scr-trial #brand,body.scr-consent #brand,body.scr-bio #brand{opacity:.0;pointer-events:none}
   @media (min-width:881px) and (min-height:501px){body.scr-trial #brand,body.scr-consent #brand,body.scr-bio #brand{opacity:.85}}
 
@@ -167,7 +167,7 @@
     #falcon{height:40%;left:1%}
     #framing{left:3%;right:3%;top:80px}
     #card{top:auto;bottom:0;left:0;right:0;width:100%;min-width:0;max-height:66%;border-radius:20px 20px 0 0;padding:14px 14px calc(18px + env(safe-area-inset-bottom))}
-    #brand span{height:34px;padding:0 9px}#brand img{height:20px}#brand img.mg{height:30px}
+    #brand span{height:34px;padding:0 9px}#brand img{height:20px}#brand img.mg{height:16px}
     .cover{padding:1.1rem 1.2rem 1.1rem;border-radius:20px}
   }
   @media (max-width:430px){.opt{padding:9px 12px;margin:6px 0}#card .q{margin-bottom:6px}#thead{padding:.3rem .9rem .4rem}}

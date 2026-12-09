@@ -61,7 +61,7 @@
   .brand{display:flex;justify-content:center;margin-top:16px}
   .brand span{display:inline-flex;gap:13px;align-items:center;background:#2c1d10;border:1px solid var(--gold);border-radius:11px;padding:8px 14px}
   .brand img{height:24px;display:block}
-  .brand img:first-child{height:58px}
+  .brand img:first-child{height:19px}
   /* stat chart (spider/quad radars, same geometry as the metaframe.alsob.de report) */
   .charts{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:4px}
   .cc{text-align:center}

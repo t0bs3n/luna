@@ -128,7 +128,7 @@ function render(r){
     <div class="hint">Screenshot or bookmark this page, your whole result lives in this link and is stored nowhere else. Every build is equally strong, this is a reflection, not a ranking or a tier list.</div>
     <div class="cav">This result describes indicative behavioral preferences, for reflection and team conversation. This instrument has not yet established reliability or validity. It does not measure ability or predict how well two people will work together, and it must not be used for hiring, selection, promotion or any other high-stakes decision about a person.</div>
     <div class="cav" style="font-size:11px;opacity:.85;margin-top:3px">Illustrations made with AI image tools and reviewed by the metaframe team.</div>
-    <div class="brand"><span><img src="heads/logo_meta.png" alt="metaframe"/><img src="heads/logo_uia.png" alt="UiA"/></span></div>`;
+    <div class="brand"><span><img src="heads/logo_meta.png" alt="metagame"/><img src="heads/logo_uia.png" alt="UiA"/></span></div>`;
   document.getElementById("scroll").style.display="block";
   document.getElementById("savebar").style.display="block";
 }
