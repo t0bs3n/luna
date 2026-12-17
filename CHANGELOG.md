@@ -2,7 +2,7 @@
 
 Every version is recorded with each run (`app_version`), so a row in the database always names the build that produced it. Items, scoring, the record and the take-home link have not changed since luna-1.11; the parity test holds every later version to that.
 
-## luna-1.12
+## luna-1.12 (deployed 17 December 2026)
 
 The storybook release, and the first version on GitHub.
 

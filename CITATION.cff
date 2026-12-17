@@ -8,7 +8,7 @@ authors:
     given-names: Tobias M.
     affiliation: "Department of Information and Communication Technology, University of Agder, Grimstad, Norway"
 version: luna-1.12
-date-released: 2026-12-15
+date-released: 2026-12-17
 repository-code: "https://github.com/t0bs3n/luna"
 url: "https://t0bs3n.github.io/luna/"
 license: MIT
