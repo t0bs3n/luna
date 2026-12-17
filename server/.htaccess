@@ -2,3 +2,14 @@
 <FilesMatch "^(collect\.config.*\.php|.*\.sql|.*\.md)$">
   Require all denied
 </FilesMatch>
+
+# Security headers for every response from luna.alsob.de. They change nothing in the game:
+# https only, no MIME sniffing, no referrer sent to other sites, no framing by other sites,
+# and no camera, microphone or location for the page.
+<IfModule mod_headers.c>
+  Header always set Strict-Transport-Security "max-age=31536000"
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set Referrer-Policy "same-origin"
+  Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
+</IfModule>

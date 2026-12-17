@@ -2,6 +2,10 @@
 
 Every version is recorded with each run (`app_version`), so a row in the database always names the build that produced it. Items, scoring, the record and the take-home link have not changed since luna-1.11; the parity test holds every later version to that.
 
+## Server, 17 December 2026
+
+- **Security headers.** `server/.htaccess` now also sends HSTS, `nosniff`, `Referrer-Policy: same-origin`, `X-Frame-Options: SAMEORIGIN` and a Permissions-Policy that switches off camera, microphone and location. The game is unchanged; the headers go live with the next deploy that uploads the collector files.
+
 ## luna-1.12 (deployed 17 December 2026)
 
 The storybook release, and the first version on GitHub.
