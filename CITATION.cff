@@ -7,7 +7,16 @@ authors:
   - family-names: Scholz
     given-names: Tobias M.
     affiliation: "Department of Information and Communication Technology, University of Agder, Grimstad, Norway"
+    orcid: "https://orcid.org/0000-0001-5314-0814"
 version: luna-1.12
+doi: 10.5281/zenodo.25331172
+identifiers:
+  - type: doi
+    value: 10.5281/zenodo.25331172
+    description: "Concept DOI: all versions of Luna on Zenodo"
+  - type: doi
+    value: 10.5281/zenodo.25331173
+    description: "Version DOI: luna-1.12"
 date-released: 2026-12-17
 repository-code: "https://github.com/t0bs3n/luna"
 url: "https://t0bs3n.github.io/luna/"

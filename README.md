@@ -1,6 +1,7 @@
 # Luna: The Mage Tower of Choice
 
 [![Tests](https://github.com/t0bs3n/luna/actions/workflows/ci.yml/badge.svg)](https://github.com/t0bs3n/luna/actions/workflows/ci.yml)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25331172.svg)](https://doi.org/10.5281/zenodo.25331172)
 **[Try the demo](https://t0bs3n.github.io/luna/)** (nothing you choose there is sent or stored)
 
 Luna is a short game that tells participants something about how they work. A falcon mage climbs a tower of ten chambers; in each chamber the participant decides how to act, and at the summit the tower names them: one of sixteen Styles as Primary, one as Secondary, 224 archetypes in all, with two companions who come at the work from the other side. The result is dealt as a trading card that people can keep, and a take-home page opens the same card on any phone through a QR code. A climb takes about five minutes.
@@ -63,7 +64,7 @@ The live instance runs at luna.alsob.de. [docs/DEPLOY.md](docs/DEPLOY.md) covers
 
 ## Citing
 
-Use the citation on the right-hand side of this page (from [CITATION.cff](CITATION.cff)). For the framework itself, cite the working paper: Lenke, F., Ruhland, M., & Scholz, T. M. (2023). *The metaframe framework* (Working Paper No. 001, Version 1.1). metagame. https://themetagame.ai/assets/metaframe_working_paper_001.pdf
+Use the citation on the right-hand side of this page (from [CITATION.cff](CITATION.cff)). Every release is archived on Zenodo: [10.5281/zenodo.25331172](https://doi.org/10.5281/zenodo.25331172) always points to the latest version; luna-1.12 itself is [10.5281/zenodo.25331173](https://doi.org/10.5281/zenodo.25331173). For the framework itself, cite the working paper: Lenke, F., Ruhland, M., & Scholz, T. M. (2023). *The metaframe framework* (Working Paper No. 001, Version 1.1). metagame. https://themetagame.ai/assets/metaframe_working_paper_001.pdf
 
 ## Licence
 
