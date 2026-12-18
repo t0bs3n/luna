@@ -1,5 +1,5 @@
 {
- "_comment": "Primary|Secondary -> archetype title. Source of truth: metaframe_archetype_combinations.md / _full.csv (2026-06-05). Keys use canonical pole names incl. 'Lore Keeper' with space.",
+ "_comment": "Primary|Secondary -> archetype title. Source of truth: archetype-catalogue.md / archetype-catalogue.csv (2026-06-05; renamed 2026-12-18). Keys use canonical pole names incl. 'Lore Keeper' with space.",
  "titles": {
   "Scholar|Visionary": "The Sage",
   "Scholar|Executor": "The Strategist",
